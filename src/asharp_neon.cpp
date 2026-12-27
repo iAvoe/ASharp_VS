@@ -24,12 +24,14 @@ inline void buildD2Lut(int32_t d2Lut[8], int y8, int D, int B, int B2) {
 
 // Unsigned division by 9 for 4x uint32 values in [0, 589815]:
 // floor(sum / 9) == (sum * 0x38E38E39ULL) >> 33.
+// vshrn only accepts a shift immediate in [1, 32], so split >> 33 into
+// vshrn(..., 32) (high 32 bits of the 64-bit product) followed by >> 1.
 inline uint32x4_t div9_u32_neon(uint32x4_t sum) {
     const uint32x2_t magic = vdup_n_u32(0x38E38E39u);
     const uint32x2_t lo =
-        vshrn_n_u64(vmull_u32(vget_low_u32(sum), magic), 33);
+        vshr_n_u32(vshrn_n_u64(vmull_u32(vget_low_u32(sum), magic), 32), 1);
     const uint32x2_t hi =
-        vshrn_n_u64(vmull_u32(vget_high_u32(sum), magic), 33);
+        vshr_n_u32(vshrn_n_u64(vmull_u32(vget_high_u32(sum), magic), 32), 1);
     return vcombine_u32(lo, hi);
 }
 

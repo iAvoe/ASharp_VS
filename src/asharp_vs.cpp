@@ -251,7 +251,7 @@ void VS_CC asharpCreate(const VSMap *in, VSMap *out, void *, VSCore *core,
 VS_EXTERNAL_API(void)
 VapourSynthPluginInit2(VSPlugin *plugin, const VSPLUGINAPI *vspapi) {
     vspapi->configPlugin("com.nodame.asharp", "asharp",
-                         "Adaptive sharpening filter", VS_MAKE_VERSION(2, 0),
+                         "Adaptive sharpening filter", VS_MAKE_VERSION(2, 1),
                          VAPOURSYNTH_API_VERSION, 0, plugin);
     vspapi->registerFunction(
         "ASharp",
